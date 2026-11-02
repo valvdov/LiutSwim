@@ -39,5 +39,7 @@ export async function POST(req) {
     revalidateTag('content');
     revalidatePath('/');
     revalidatePath('/ru');
+    revalidatePath('/camp');
+    revalidatePath('/ru/camp');
     return NextResponse.json({revalidated: true});
 }

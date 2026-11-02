@@ -1,3 +1,5 @@
+import {campDefaults} from './camp';
+
 // Default site content. This is the fallback used when Firestore has no
 // overrides yet — the admin panel edits a copy of this structure stored in
 // Firestore (document `site/content`), which takes precedence over these values.
@@ -5,6 +7,7 @@
 // breaks — the UI renders them with `white-space: pre-line`).
 
 const defaultContent = {
+    ...campDefaults,
     services: [
         {
             value: 'intro',

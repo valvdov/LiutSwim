@@ -5,6 +5,7 @@ import {getFirebase, firebaseConfigured} from '@/lib/firebaseClient';
 import {onAuthStateChanged, signInWithEmailAndPassword, signOut} from 'firebase/auth';
 import {doc, getDoc, setDoc, serverTimestamp} from 'firebase/firestore';
 import defaultContent from '@/content/defaults';
+import {campSections} from '@/content/campSchema';
 
 // ---------------------------------------------------------------------------
 // The admin UI itself is bilingual (RU/EN toggle in the header). Labels are
@@ -178,6 +179,7 @@ function UploadButton({onUploaded, demo, lang, multiple}) {
 //              | i18n-list (ru/en, one item per line) | select
 // ---------------------------------------------------------------------------
 const SECTIONS = {
+    ...campSections,
     services: {
         label: {ru: 'Услуги и цены', en: 'Services & prices'},
         type: 'array',
@@ -348,6 +350,14 @@ const BLOCKS = [
         hint: {
             ru: 'Каждая локация — отдельная страница сайта с описанием, фото, часами и формой записи. Эти же данные показываются в футере и в форме «Адрес».',
             en: 'Each location is a separate page with a description, photos, hours and a booking form. The same data appears in the footer and the “Address” dropdown.',
+        },
+    },
+    {
+        id: 'camp', label: {ru: 'Camp — детский лагерь', en: 'Camp — holiday camp'},
+        sections: ['camp', 'campDiary', 'campActivities', 'campPrices'], accent: true,
+        hint: {
+            ru: 'Страницы /camp и /ru/camp. Редактируйте оба языка, загружайте фото, добавляйте, скрывайте и переставляйте записи. Даты и цены из макета требуют подтверждения перед публикацией. WhatsApp использует телефон из контактов сайта.',
+            en: 'Pages /camp and /ru/camp. Edit both languages, upload photos, add, hide and reorder entries. Confirm the mockup dates and prices before publishing. WhatsApp uses the phone in site contacts.',
         },
     },
 ];

@@ -17,6 +17,8 @@ export default async function sitemap() {
 
     const pages = [
         entry('/', '/ru', 1),
+        entry('/camp', '/ru/camp', 0.8),
+        {...entry('/ru/camp', '/ru/camp', 0.8), alternates: {languages: {en: `${SITE_URL}/camp`, ru: `${SITE_URL}/ru/camp`}}},
         {
             url: `${SITE_URL}/ru`,
             lastModified,

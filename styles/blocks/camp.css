@@ -1,0 +1,104 @@
+.camp { --camp-ink: #182a49; --camp-paper: #f7f5ef; --camp-line: #d9d9ce; color: var(--camp-ink); background: var(--camp-paper); font-family: Inter, Arial, sans-serif; font-weight: 400; }
+.camp *, .camp *::before, .camp *::after { box-sizing: border-box; }
+.camp__skip { position: absolute; left: 24px; top: -100px; padding: 16px; background: white; color: var(--camp-ink); z-index: 10; }
+.camp__skip:focus { top: 12px; }
+.camp__sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.camp-header, .camp-hero, .camp-facts, .camp__section, .camp-booking, .camp-contact, .camp-footer { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+.camp-header { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 108px; border-bottom: 1px solid var(--camp-line); }
+.camp-header__brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-size: 24px; font-weight: 900; letter-spacing: -1px; }
+.camp-header__tag { padding: 6px 8px; background: #e6bd5f; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; }
+.camp-header__nav, .camp-header__languages { display: flex; gap: 28px; align-items: center; }
+.camp-header__link, .camp-header__language { color: inherit; font-size: 13px; text-decoration: none; }
+.camp-header__languages { gap: 9px; font-size: 12px; }
+.camp-header__language_active { text-decoration: underline; text-underline-offset: 5px; font-weight: 500; }
+.camp-header__link:hover, .camp-footer__link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.camp-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; padding-block: 70px 60px; align-items: center; }
+.camp__eyebrow { margin: 0 0 22px; font-size: 11px; font-weight: 500; letter-spacing: 1.7px; line-height: 1.6; }
+.camp-hero__title { margin: 0 0 26px; font-size: clamp(44px, 5.2vw, 72px); line-height: 1.04; font-weight: 500; letter-spacing: -3px; text-wrap: balance; }
+.camp__text { margin: 0; font-size: 15px; line-height: 1.8; white-space: pre-line; }
+.camp-hero__description { max-width: 440px; margin-bottom: 32px; }
+.camp__button { display: inline-flex; justify-content: center; align-items: center; gap: 28px; background: var(--camp-ink); color: #fff; padding: 19px 24px; text-decoration: none; font-size: 13px; font-weight: 500; min-height: 54px; }
+.camp__button:hover { background: #30496b; }
+.camp__button:focus-visible, .camp-diary__button:focus-visible, .camp-header__link:focus-visible, .camp-header__language:focus-visible { outline: 3px solid #b97e20; outline-offset: 4px; }
+.camp-hero__figure { margin: 0; }
+.camp-hero__image { display: block; width: 100%; height: 470px; object-fit: cover; }
+.camp-hero__caption { margin-top: 14px; font-size: 11px; letter-spacing: .5px; }
+.camp-facts { display: grid; grid-template-columns: 1fr 1.5fr 1.3fr; border-top: 1px solid var(--camp-line); border-bottom: 1px solid var(--camp-line); padding-block: 24px; }
+.camp-facts__item { padding: 0 30px; border-left: 1px solid var(--camp-line); }
+.camp-facts__item:first-child { padding-left: 0; border-left: 0; }
+.camp-facts__label { font-size: 11px; margin-bottom: 10px; color: #59616c; }
+.camp-facts__value { margin: 0; font-size: 17px; font-weight: 500; }
+.camp__section { padding-block: 88px 0; scroll-margin-top: 24px; }
+.camp__section-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: end; margin-bottom: 36px; }
+.camp__title { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.15; letter-spacing: -1.5px; font-weight: 500; margin: 0; text-wrap: balance; }
+.camp__intro { max-width: 450px; }
+.camp-diary { display: grid; grid-template-columns: 1.3fr 1fr; background: #eaece3; }
+.camp-diary__photo-wrap { min-width: 0; background: #dce0d2; }
+.camp-diary__photo { display: block; width: 100%; height: 440px; object-fit: contain; }
+.camp-diary__entry { padding: 48px; display: flex; flex-direction: column; }
+.camp-diary__title { font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -.8px; margin: 30px 0 18px; }
+.camp-diary__controls { display: flex; align-items: center; gap: 22px; padding-top: 36px; margin-top: auto; }
+.camp-diary__button { border: 1px solid #8b9586; background: transparent; color: inherit; width: 44px; height: 44px; cursor: pointer; font-size: 22px; }
+.camp-diary__button:hover { background: #d9dfce; }
+.camp-diary__count { font-size: 12px; }
+.camp-activities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.camp-activities__image { width: 100%; aspect-ratio: 1 / 1.1; object-fit: cover; display: block; }
+.camp-activities__title { font-size: 19px; font-weight: 500; margin: 22px 0 12px; letter-spacing: -.4px; }
+.camp-activities__item { min-width: 0; }
+.camp-booking { margin-top: 88px; border-top: 1px solid var(--camp-line); padding-top: 64px; scroll-margin-top: 24px; }
+.camp-booking__intro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; align-items: end; }
+.camp-booking__intro > .camp__eyebrow { grid-column: 1 / -1; }
+.camp-booking__plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 32px; margin-top: 40px; }
+.camp-booking__plan { border-top: 2px solid var(--camp-ink); padding-top: 22px; }
+.camp-booking__name { font-weight: 500; font-size: 17px; margin: 0; }
+.camp-booking__price { font-size: 44px; font-weight: 500; letter-spacing: -2px; margin: 22px 0 12px; }
+.camp-booking__link { display: inline-block; color: inherit; font-size: 13px; margin-top: 25px; text-underline-offset: 5px; }
+.camp-booking__note { max-width: 760px; font-size: 12px; line-height: 1.8; color: #59616c; margin: 30px 0 0; white-space: pre-line; }
+.camp-contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; border-top: 1px solid var(--camp-line); margin-top: 72px; padding-block: 60px; align-items: center; }
+.camp-contact .camp__text { margin-top: 20px; max-width: 500px; }
+.camp-contact__links { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; justify-self: end; }
+.camp-contact__email { color: inherit; font-size: 13px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.camp-footer { border-top: 1px solid var(--camp-line); display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 30px; }
+.camp-footer__link { color: inherit; text-decoration: none; font-size: 12px; }
+.camp-footer__copy { margin: 0; color: #59616c; font-size: 11px; }
+@media (max-width: 900px) {
+    .camp-header, .camp-hero, .camp-facts, .camp__section, .camp-booking, .camp-contact, .camp-footer { width: calc(100% - 48px); }
+    .camp-hero { gap: 32px; padding-top: 44px; }
+    .camp-hero__title { letter-spacing: -2px; }
+    .camp-hero__image { height: 410px; }
+    .camp-header__nav { gap: 16px; }
+    .camp__section-head, .camp-booking__intro { gap: 24px; }
+    .camp-activities { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+    .camp-diary__entry { padding: 30px; }
+    .camp-diary__photo { height: 400px; }
+}
+@media (max-width: 600px) {
+    .camp-header { flex-wrap: wrap; gap: 22px; padding-block: 24px 18px; }
+    .camp-header__brand { font-size: 22px; }
+    .camp-header__languages { margin-left: auto; }
+    .camp-header__nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
+    .camp-header__link { font-size: 12px; }
+    .camp-hero { grid-template-columns: 1fr; gap: 36px; padding-block: 44px 30px; }
+    .camp-hero__title { font-size: 46px; }
+    .camp-hero__image { height: 360px; }
+    .camp__eyebrow { font-size: 10px; margin-bottom: 18px; }
+    .camp-facts { grid-template-columns: 1fr; gap: 18px; }
+    .camp-facts__item { padding: 0; border: 0; display: grid; grid-template-columns: 65px 1fr; gap: 16px; align-items: baseline; }
+    .camp-facts__label { margin: 0; }
+    .camp-facts__value { font-size: 15px; }
+    .camp__section { padding-top: 56px; }
+    .camp__section-head, .camp-booking__intro { grid-template-columns: 1fr; gap: 20px; }
+    .camp-diary { grid-template-columns: 1fr; }
+    .camp-diary__photo { height: 330px; }
+    .camp-diary__entry { padding: 28px; }
+    .camp-diary__title { margin-top: 4px; font-size: 26px; }
+    .camp-activities { gap: 30px 16px; }
+    .camp-activities__title { font-size: 17px; }
+    .camp-activities .camp__text { font-size: 13px; }
+    .camp-booking { margin-top: 56px; padding-top: 40px; }
+    .camp-booking__plans { gap: 30px; }
+    .camp-contact { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; padding-block: 40px; }
+    .camp-contact__links { justify-self: start; }
+    .camp-footer { flex-wrap: wrap; }
+    .camp-footer__copy { order: 3; width: 100%; }
+}

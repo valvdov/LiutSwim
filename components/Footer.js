@@ -64,7 +64,11 @@ function Footer({language, locations, contacts}) {
                 <p className='about_text'></p>
                 <p className='about_text'>&copy;All rights reserved</p>
                 <p className='about_text'>Cookies</p>
-                <p className='about_text'>Terms&Privacy</p>
+                <p className='about_text'>
+                    <a className="footer__terms-link"
+                       href="/documents/Liut_Swim_LTD_Terms_and_Conditions_Effective_1_December_2026.pdf"
+                       target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+                </p>
             </div>
         </div>
     );

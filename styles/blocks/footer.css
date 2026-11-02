@@ -14,6 +14,12 @@
     flex-wrap: wrap;
 }
 
+.footer__terms-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .about_text {
     text-align: left;
     flex-wrap: wrap;
