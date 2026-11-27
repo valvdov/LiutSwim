@@ -22,7 +22,7 @@ const defaultContent = {
             value: 'sync',
             title: {
                 ru: 'Синхронное плавание',
-                en: 'Synchronised Swimming',
+                en: 'Artistic Swimming',
             },
             text: {
                 ru: 'Включает в себя занятия хореографией, танцами, плаванием и акробатикой. \nВы научитесь плавать, нырять, надолго задерживать дыхание, ориентироваться в водном пространстве, улучшите координацию, разовьете вестибулярный аппарат, дыхательную и сердечно-сосудистую систему. \nГруппа до 6 человек.',
@@ -103,9 +103,9 @@ const defaultContent = {
                 ],
                 en: [
                     'Officially certified by Swim England and STA',
-                    'master of sports in synchronised swimming',
+                    'master of sports in artistic swimming',
                     'engaged in professional sports for over 10 years',
-                    'has taught synchronised swimming to children for more than 6 years at the School of Olympic Reserve',
+                    'has taught artistic swimming to children for more than 6 years at the School of Olympic Reserve',
                 ],
             },
         },
@@ -161,7 +161,7 @@ const defaultContent = {
             },
             description: {
                 ru: 'Занятия по плаванию в Fulham проходят в бассейне Normand Park на Lillie Road. Мы обучаем детей от 3 лет и взрослых: спортивное плавание, синхронное плавание и индивидуальные тренировки. Тренеры сертифицированы Swim England и STA и находятся в воде вместе с учениками — так обучение идёт быстрее и безопаснее. Группы до 6 человек.',
-                en: 'Our swimming lessons in Fulham take place at the Normand Park pool on Lillie Road. We teach children from age 3 and adults: competitive swimming, artistic (synchronised) swimming, and one-to-one lessons. Our coaches are Swim England and STA certified and teach from inside the pool — so learners progress faster and feel safe. Groups of up to 6.',
+                en: 'Our swimming lessons in Fulham take place at the Normand Park pool on Lillie Road. We teach children from age 3 and adults: competitive swimming, artistic swimming, and one-to-one lessons. Our coaches are Swim England and STA certified and teach from inside the pool — so learners progress faster and feel safe. Groups of up to 6.',
             },
             photos: ['/images/tasks.jpg', '/images/trainers.jpg'],
         },
@@ -175,8 +175,8 @@ const defaultContent = {
                 en: ['Wednesday 16:30 - 18:00', 'Thursday 16:30 - 18:30'],
             },
             description: {
-                ru: 'Уроки плавания в Hounslow проходят в бассейне школы Oaklands на Gresham Road. Обучаем детей от 3 лет и взрослых: спортивное и синхронное плавание, персональные занятия. Тренеры сертифицированы Swim England и STA и работают в воде вместе с учениками. Группы до 6 человек.',
-                en: 'Our swimming lessons in Hounslow run at the Oaklands School pool on Gresham Road. We teach children from age 3 and adults: competitive swimming, artistic (synchronised) swimming, and private lessons. Coaches are Swim England and STA certified and teach from inside the pool. Groups of up to 6.',
+                ru: 'Уроки плавания в Hounslow проходят в бассейне школы Oaklands на Gresham Road. Обучаем детей от 3 лет и взрослых: синхронное плавание и индивидуальные занятия 1:2:1 по синхронному плаванию. Тренеры сертифицированы Swim England и STA и работают в воде вместе с учениками. Группы до 6 человек.',
+                en: 'Our swimming lessons in Hounslow run at the Oaklands School pool on Gresham Road. We teach children from age 3 and adults: competitive swimming, artistic swimming, and private lessons. Coaches are Swim England and STA certified and teach from inside the pool. Groups of up to 6.',
             },
             photos: ['/images/atmosphere.jpg', '/images/enviroment_new.jpg'],
         },
@@ -191,7 +191,7 @@ const defaultContent = {
             },
             description: {
                 ru: 'Занятия по плаванию в районе Golders Green проходят в бассейне школы Wessex Gardens (NW11). Обучаем детей от 3 лет и взрослых: спортивное и синхронное плавание, индивидуальные тренировки. Тренеры сертифицированы Swim England и STA и находятся в воде вместе с учениками. Группы до 6 человек.',
-                en: 'Our swimming lessons near Golders Green take place at the Wessex Gardens Primary School pool (NW11). We teach children from age 3 and adults: competitive swimming, artistic (synchronised) swimming, and one-to-one lessons. Coaches are Swim England and STA certified and teach from inside the pool. Groups of up to 6.',
+                en: 'Our swimming lessons near Golders Green take place at the Wessex Gardens Primary School pool (NW11). We teach children from age 3 and adults: competitive swimming, artistic swimming, and one-to-one lessons. Coaches are Swim England and STA certified and teach from inside the pool. Groups of up to 6.',
             },
             photos: ['/images/tasks.jpg', '/images/atmosphere.jpg'],
         },
@@ -205,8 +205,8 @@ const defaultContent = {
                 en: ['Saturday 14:00 - 17:00'],
             },
             description: {
-                ru: 'Уроки плавания в Brentford проходят в бассейне на Chiswick High Road. Обучаем детей от 3 лет и взрослых: спортивное и синхронное плавание, персональные занятия. Тренеры сертифицированы Swim England и STA и работают в воде вместе с учениками. Группы до 6 человек.',
-                en: 'Our swimming lessons in Brentford run at the pool on Chiswick High Road. We teach children from age 3 and adults: competitive swimming, artistic (synchronised) swimming, and private lessons. Coaches are Swim England and STA certified and teach from inside the pool. Groups of up to 6.',
+                ru: "Наши занятия по синхронному плаванию в Brentford проходят в бассейне Brentford Leisure на Chiswick High Road.\n\nВ этой локации мы предлагаем только занятия по синхронному плаванию. Другие виды занятий по плаванию могут быть доступны в наших бассейнах по другим адресам.\n\nМы приглашаем детей от 3 лет и взрослых на групповые занятия по синхронному плаванию и индивидуальные занятия 1:2:1.\n\nНаши квалифицированные тренеры сертифицированы Swim England и STA и проводят занятия, находясь в воде вместе с учениками.",
+                en: "Our artistic swimming lessons in Brentford take place at Brentford Leisure, located on Chiswick High Road.\n\nAt this location, we offer artistic swimming lessons only. Other swimming services may be available at our different pool locations.\n\nWe welcome children from age 3 and adults, offering group artistic swimming lessons and 1:2:1 private sessions.\n\nOur qualified coaches are Swim England and STA certified and provide in-water instruction.",
             },
             photos: ['/images/trainers.jpg', '/images/enviroment_new.jpg'],
         },
@@ -221,7 +221,7 @@ const defaultContent = {
             },
             description: {
                 ru: 'Занятия по плаванию в Kilburn проходят в бассейне на Willesden Lane (NW6). Обучаем детей от 3 лет и взрослых: спортивное и синхронное плавание, индивидуальные тренировки. Тренеры сертифицированы Swim England и STA и находятся в воде вместе с учениками. Группы до 6 человек.',
-                en: 'Our swimming lessons in Kilburn take place at the pool on Willesden Lane (NW6). We teach children from age 3 and adults: competitive swimming, artistic (synchronised) swimming, and one-to-one lessons. Coaches are Swim England and STA certified and teach from inside the pool. Groups of up to 6.',
+                en: 'Our swimming lessons in Kilburn take place at the pool on Willesden Lane (NW6). We teach children from age 3 and adults: competitive swimming, artistic swimming, and one-to-one lessons. Coaches are Swim England and STA certified and teach from inside the pool. Groups of up to 6.',
             },
             photos: ['/images/atmosphere.jpg', '/images/tasks.jpg'],
         },
@@ -273,7 +273,7 @@ const defaultContent = {
             },
             hashtag: {
                 ru: 'Групповое занятие синхронным плаванием в The Brentford Leisure Centre',
-                en: 'Group synchronised swimming lesson at The Brentford Leisure Centre',
+                en: 'Group artistic swimming lesson at The Brentford Leisure Centre',
             },
         },
         {
@@ -293,11 +293,11 @@ const defaultContent = {
             name: {ru: 'Лариса', en: 'Larisa'},
             review_content: {
                 ru: 'Я действительно довольна занятиями синхронным плаванием, которые посещает моя десятилетняя дочь. Инструктор отлично общается с детьми и делает обучение увлекательным. Моя дочь обожает эти уроки, она с нетерпением ждет их, и так приятно видеть, как она улучшает свое плавание и с удовольствием ныряет и кувыркается под водой. Очень рекомендую!',
-                en: "I am truly satisfied with synchronised swimming lessons that my ten-year-old daughter attends. The instructor communicates excellently with children and makes learning exciting. My daughter adores these lessons; she eagerly anticipates them, and it's so delightful to see how she improves her swimming and enjoys diving and somersaulting underwater. Highly recommended!",
+                en: "I am truly satisfied with artistic swimming lessons that my ten-year-old daughter attends. The instructor communicates excellently with children and makes learning exciting. My daughter adores these lessons; she eagerly anticipates them, and it's so delightful to see how she improves her swimming and enjoys diving and somersaulting underwater. Highly recommended!",
             },
             hashtag: {
                 ru: 'Групповое занятие синхронным плаванием в The Brentford Leisure Centre',
-                en: 'Group synchronise swimming lesson at The Brentford Leisure Centre',
+                en: 'Group artistic swimming lesson at The Brentford Leisure Centre',
             },
         },
     ],
@@ -306,7 +306,7 @@ const defaultContent = {
         {
             question: {
                 ru: 'Что должен уметь ребенок и какими навыками обладать для занятий по синхронному плаванию?',
-                en: 'What should a child be able to do and what skills should they possess to participate in synchronised swimming classes?',
+                en: 'What should a child be able to do and what skills should they possess to participate in artistic swimming classes?',
             },
             answer: {
                 ru: 'Ребенок должен владеть базовым навыками плавания, уметь держаться на воде, владеть несколькими стилями плавания. Мы работаем с детьми от 3 лет.',
@@ -336,11 +336,11 @@ const defaultContent = {
         {
             question: {
                 ru: 'Как проходят соревнования по синхронному плаванию?',
-                en: 'How do synchronised swimming competitions work?',
+                en: 'How do artistic swimming competitions work?',
             },
             answer: {
                 ru: 'Соревнования включают в себя сдачу обязательных элементов и произвольную программу.',
-                en: 'Synchronised swimming competitions involve performing mandatory elements and a free routine.',
+                en: 'Artistic swimming competitions involve performing mandatory elements and a free routine.',
             },
         },
         {
@@ -356,11 +356,11 @@ const defaultContent = {
         {
             question: {
                 ru: 'Как проходит обучение синхронному плаванию?',
-                en: 'How is synchronised swimming training conducted?',
+                en: 'How is artistic swimming training conducted?',
             },
             answer: {
                 ru: 'Дети учатся в воде элементам синхронного плавания, а в зале хореографии.',
-                en: 'Children learn water elements of synchronised swimming in the pool and choreography in the gym.',
+                en: 'Children learn water elements of artistic swimming in the pool and choreography in the gym.',
             },
         },
     ],

@@ -14,8 +14,8 @@ export default function LocationPage({lang, content, location}) {
     const loc = location;
 
     const title = lang === 'ru'
-        ? `Уроки плавания — ${loc.area || loc.name}`
-        : `Swimming Lessons in ${loc.area || loc.name}`;
+        ? `${loc.id === 'brentford' ? 'Уроки синхронного плавания' : 'Уроки плавания'} — ${loc.area || loc.name}`
+        : `${loc.id === 'brentford' ? 'Artistic Swimming' : 'Swimming'} Lessons in ${loc.area || loc.name}`;
 
     const jsonLd = {
         '@context': 'https://schema.org',

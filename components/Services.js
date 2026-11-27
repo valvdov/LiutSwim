@@ -1,12 +1,15 @@
 'use client';
 
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import translations from "../content/translations";
 import {useSelectedService} from './ServiceProvider';
 
 function Services({language, services}) {
     const t = translations[language] || translations["ru"];
     const {setSelectedService} = useSelectedService();
+
+    const touchStart = useRef(null);
+    const suppressClickUntil = useRef(0);
 
     const [startIndex, setStartIndex] = useState(0);
     const [visibleCards, setVisibleCards] = useState(3); // По умолчанию 3 карточки
@@ -42,9 +45,39 @@ function Services({language, services}) {
 
     const handlePrev = () => {
         if (startIndex > 0) {
-            setStartIndex(startIndex - visibleCards);
+            setStartIndex(Math.max(0, startIndex - visibleCards));
             triggerHapticFeedback();
         }
+    };
+
+    const handleTouchStart = (event) => {
+        touchStart.current = event.touches.length === 1
+            ? {x: event.touches[0].clientX, y: event.touches[0].clientY}
+            : null;
+    };
+
+    const handleTouchMove = (event) => {
+        const start = touchStart.current;
+        if (!start) return;
+        const touch = event.touches[0];
+        // Let vertical scrolling and multi-touch gestures keep their normal behavior.
+        if (event.touches.length !== 1 ||
+            Math.abs(touch.clientY - start.y) > Math.max(10, Math.abs(touch.clientX - start.x))) {
+            touchStart.current = null;
+        }
+    };
+
+    const handleTouchEnd = (event) => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        if (!start || !event.changedTouches.length) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        suppressClickUntil.current = Date.now() + 400;
+        if (dx < 0) handleNext();
+        else handlePrev();
     };
 
     const canGoPrev = startIndex > 0;
@@ -77,7 +110,17 @@ function Services({language, services}) {
                     </button>
                 </div>
             </div>
-            <div className="card-container">
+            <div className="card-container"
+                 onTouchStart={handleTouchStart}
+                 onTouchMove={handleTouchMove}
+                 onTouchEnd={handleTouchEnd}
+                 onTouchCancel={() => { touchStart.current = null; }}
+                 onClickCapture={(event) => {
+                     if (Date.now() < suppressClickUntil.current) {
+                         event.preventDefault();
+                         event.stopPropagation();
+                     }
+                 }}>
                 {services.slice(startIndex, startIndex + visibleCards).map((service, index) => (
                     <div key={index} className={`card ${startIndex === 0 && index === 0 ? 'first-card-design' : ''}`}>
                         <h2

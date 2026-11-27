@@ -9,15 +9,22 @@ function Register({language, services, locations, defaultPlace}) {
     const t = translations[language] || translations["ru"];
     const {selectedService, setSelectedService} = useSelectedService();
 
-    const serviceOptions = services.filter((s) => s.value && s.value !== 'intro');
+    const allServiceOptions = services.filter((s) => s.value && s.value !== 'intro');
 
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
         email: "",
-        service: selectedService || (serviceOptions[0] && serviceOptions[0].value) || "",
+        service: selectedService || (allServiceOptions[0] && allServiceOptions[0].value) || "",
         place: defaultPlace || (locations[0] && locations[0].id) || "",
     });
+    const serviceOptions = allServiceOptions.filter((s) =>
+        formData.place !== 'brentford' || ['sync', 'one-two-one'].includes(s.value));
+    const service = serviceOptions.some((s) => s.value === formData.service)
+        ? formData.service : (serviceOptions[0]?.value || '');
+    const serviceTitle = (s) => formData.place === 'brentford' && s.value === 'one-two-one'
+        ? (language === 'ru' ? '1:2:1 (синхронное плавание)' : '1:2:1 (artistic swimming)')
+        : (s.title[language] || s.title.ru);
     const [sending, setSending] = useState(false);
 
     useEffect(() => {
@@ -47,7 +54,7 @@ function Register({language, services, locations, defaultPlace}) {
                     name: formData.name,
                     phone: formData.phone,
                     email: formData.email,
-                    service: formData.service,
+                    service,
                     place: formData.place,
                 },
                 process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
@@ -104,11 +111,11 @@ function Register({language, services, locations, defaultPlace}) {
                         className="discount-form-select"
                         id="serevices-select"
                         name="service"
-                        value={formData.service}
+                        value={service}
                         onChange={(e) => handleServiceChange(e.target.value)}
                     >
                         {serviceOptions.map((s) => (
-                            <option key={s.value} value={s.value}>{s.title[language] || s.title.ru}</option>
+                            <option key={s.value} value={s.value}>{serviceTitle(s)}</option>
                         ))}
                     </select>
                 </div>
@@ -130,7 +137,7 @@ function Register({language, services, locations, defaultPlace}) {
                     <input type="checkbox" required/>
                     {t.discount_checkbox} <a href="/privacy">{t.discount_checkbox_privacy}</a>
                 </label>
-                <button type="submit" className="submit-button" disabled={sending}> {t.discount_button} </button>
+                <button type="submit" className="submit-button" disabled={sending || !service}> {t.discount_button} </button>
             </form>
         </div>
     );
